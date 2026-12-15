@@ -9,9 +9,7 @@ CREATE TABLE adherents (
     email VARCHAR(100) NOT NULL UNIQUE,
     telephone VARCHAR(20),
     date_inscription DATE NOT NULL,
-    statut VARCHAR(20) NOT NULL DEFAULT 'actif',
-    CONSTRAINT chk_statut
-        CHECK (statut IN ('actif', 'suspendu'))
+    statut ENUM('actif', 'suspendu') NOT NULL DEFAULT 'actif'
 );
 
 CREATE TABLE ouvrages (
@@ -69,7 +67,5 @@ CREATE TABLE ouvrage_categorie (
         REFERENCES categories(id)
         ON DELETE CASCADE
 );
-
-
 
 
