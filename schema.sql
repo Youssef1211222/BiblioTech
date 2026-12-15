@@ -44,3 +44,16 @@ CREATE TABLE ouvrage_categorie (
     FOREIGN KEY (ouvrage_id) REFERENCES ouvrages(id),
     FOREIGN KEY (categorie_id) REFERENCES categories(id)
 );
+
+
+ALTER TABLE ouvrages 
+ADD CONSTRAINT chk_nombre_exemplaires
+CHECK (nombre_exemplaires >= 0);
+
+ALTER TABLE adherents
+ADD CONSTRAINT chk_statut
+CHECK (statut IN ('actif', 'suspendu'));
+
+ALTER TABLE prets
+ADD CONSTRAINT chk_dates_prets
+CHECK (date_retour_prevue >= date_sortie);
