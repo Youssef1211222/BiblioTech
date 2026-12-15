@@ -57,3 +57,37 @@ CHECK (statut IN ('actif', 'suspendu'));
 ALTER TABLE prets
 ADD CONSTRAINT chk_dates_prets
 CHECK (date_retour_prevue >= date_sortie);
+
+SHOW CREATE TABLE prets;
+
+ALTER TABLE prets
+DROP FOREIGN KEY prets_ibfk_1;
+
+ALTER TABLE prets 
+ADD CONSTRAINT fk_prets_adherent
+FOREIGN KEY (adherent_id) REFERENCES adherents(id) ON DELETE RESTRICT;
+
+ALTER TABLE prets
+DROP FOREIGN KEY prets_ibfk_2;
+
+
+ALTER TABLE prets
+ADD CONSTRAINT fk_prets_ouvrage
+FOREIGN KEY (ouvrage_id) REFERENCES ouvrages(id) ON DELETE RESTRICT;
+
+
+SHOW CREATE TABLE ouvrage_categorie;
+
+ALTER TABLE ouvrage_categorie
+DROP FOREIGN KEY ouvrage_categorie_ibfk_1;
+
+ALTER TABLE ouvrage_categorie
+ADD CONSTRAINT fk_ouvrage_categorie_ouvrage
+FOREIGN KEY (ouvrage_id) REFERENCES ouvrages(id) ON DELETE CASCADE;
+
+ALTER TABLE ouvrage_categorie
+DROP FOREIGN KEY ouvrage_categorie_ibfk_2;
+
+ALTER TABLE ouvrage_categorie
+ADD CONSTRAINT fk_ouvrage_categorie_categorie
+FOREIGN KEY (categorie_id) REFERENCES categories(id) ON DELETE CASCADE;
