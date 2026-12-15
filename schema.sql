@@ -1,5 +1,5 @@
-
-CREATE DATABASE IF NOT EXISTS mediatheque;
+drop DATABASE mediatheque;
+CREATE DATABASE mediatheque;
 USE mediatheque;
 
 CREATE TABLE adherents (
@@ -69,3 +69,7 @@ CREATE TABLE ouvrage_categorie (
         REFERENCES categories(id)
         ON DELETE CASCADE
 );
+
+
+
+
