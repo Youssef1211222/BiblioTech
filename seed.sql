@@ -32,7 +32,6 @@ VALUES ('Imane', 'Alaoui', 'imane.alaoui.1211@gmail.com', '0623456789', '2025-03
 
 
 
-SELECT * FROM adherents;
 
 
 
@@ -59,6 +58,50 @@ VALUES
 ('Don Quixote', 'Miguel de Cervantes', '9780060934347', 1605, 2),
 ('The Old Man and the Sea', 'Ernest Hemingway', '9780684801223', 1952, 4);
 
-SELECT * FROM ouvrages
+
+
+
+INSERT INTO categories (libelle, description)
+VALUES
+('Roman', 'Romans litteraires et histoires fictives'),
+('Science', 'Livres scientifiques et connaissances'),
+('Histoire', 'Livres sur les evenements historiques'),
+('Informatique', 'Programmation et technologies'),
+('Philosophie', 'Reflexion et pensee philosophique');
+
+
+
+
+
+INSERT INTO prets (adherent_id, ouvrage_id, date_sortie, date_retour_prevue, date_retour_reelle)
+VALUES (5, 45, '2026-11-25', '2026-12-15', '2026-12-10');
+
+
+
+
+INSERT INTO prets (adherent_id, ouvrage_id, date_sortie, date_retour_prevue, date_retour_reelle)
+VALUES (1, 50, '2026-10-01', '2026-10-15', '2026-10-12');
+
+INSERT INTO prets (adherent_id, ouvrage_id, date_sortie, date_retour_prevue, date_retour_reelle)
+VALUES
+(1, 45, '2026-11-25', '2026-12-15', '2026-12-10'),
+(5, 41, '2026-10-05', '2026-10-19', '2026-10-22'),
+(5, 49, '2026-11-01', '2026-11-15', NULL),
+(8, 48, '2026-11-10', '2026-11-24', '2026-11-20'),
+(8, 48, '2026-11-20', '2026-12-04', NULL),
+(15, 46, '2026-12-01', '2026-12-15', NULL),
+(12, 46, '2026-09-10', '2026-09-24', '2026-09-30'),
+(12, 41, '2026-12-05', '2026-12-19', NULL),
+(14, 50, '2026-10-15', '2026-10-29', '2026-10-25'),
+(6, 50, '2026-11-25', '2026-12-09', NULL),
+(7, 45, '2026-12-10', '2026-12-24', NULL),
+(9, 42, '2026-08-01', '2026-08-15', '2026-08-14'),
+(10, 42, '2026-11-15', '2026-11-29', '2026-12-03'),
+(15, 41, '2026-12-12', '2026-12-26', NULL);
+
+
+
+
+
 
 
