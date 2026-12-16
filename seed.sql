@@ -24,6 +24,11 @@ VALUES ('fatima', 'zahra', 'fatima.zahra.1211@gmail.com', '0623154851', '2024-02
 INSERT INTO adherents (nom, prenom, email, telephone, date_inscription)
 VALUES ('fatima', 'zahra', 'zahra.fatima.1211@gmail.com', '0625148563', '2024-02-28');
 
+INSERT INTO adherents (nom, prenom, email, telephone, date_inscription)
+VALUES ('Anas', 'Bennani', 'anas.bennani.1211@gmail.com', '0612345679', '2023-06-12');
+
+INSERT INTO adherents (nom, prenom, email, telephone, date_inscription, statut)
+VALUES ('Imane', 'Alaoui', 'imane.alaoui.1211@gmail.com', '0623456789', '2025-03-20', 'suspendu');
 
 
 
