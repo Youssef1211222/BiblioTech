@@ -37,3 +37,13 @@ INNER JOIN adherents
 ON prets.adherent_id = adherents.id
 ORDER BY prets.date_sortie DESC;
 
+
+-- Display members who have never borrowed any books from the library.
+-- Include members without loan records.
+
+SELECT prets.id,adherent_id,nom,prenom,email
+FROM adherents
+LEFT JOIN prets
+ON prets.adherent_id = adherents.id
+WHERE prets.id IS NULL
+
