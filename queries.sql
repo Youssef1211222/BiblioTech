@@ -57,7 +57,23 @@ INNER JOIN prets
 ON prets.ouvrage_id = ouvrages.id
 GROUP BY ouvrages.id, titre
 HAVING total_loans > 1
-ORDER BY total_loans DESC
+ORDER BY total_loans DESC;
+
+
+
+-- Display members who have borrowed more than once.
+-- Count loans for each member and sort by the highest number of loans.
+
+SELECT adherents.id, adherents.nom, adherents.prenom, COUNT(*) AS total_loans
+FROM adherents
+INNER JOIN prets
+ON prets.adherent_id = adherents.id
+GROUP BY adherents.id, adherents.nom, adherents.prenom
+HAVING total_loans > 1
+ORDER BY total_loans DESC;
+
+
+
 
 
 
