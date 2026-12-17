@@ -6,7 +6,7 @@ CREATE TABLE adherents (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,git 
+    email VARCHAR(100) NOT NULL UNIQUE,
     telephone VARCHAR(20),
     date_inscription DATE NOT NULL,
     statut ENUM('actif', 'suspendu') NOT NULL DEFAULT 'actif'
