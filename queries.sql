@@ -25,3 +25,15 @@ INNER JOIN prets
 ON prets.adherent_id = adherents.id
 WHERE prets.date_retour_prevue < CURRENT_DATE() AND prets.date_retour_reelle IS NULL;
 
+
+-- Display the loan history of all members with their loan and return dates.
+-- Sort loans from the most recent to the oldest.
+
+SELECT prets.id, adherents.nom, adherents.prenom,
+       prets.date_sortie, prets.date_retour_prevue,
+       prets.date_retour_reelle
+FROM prets
+INNER JOIN adherents
+ON prets.adherent_id = adherents.id
+ORDER BY prets.date_sortie DESC;
+
