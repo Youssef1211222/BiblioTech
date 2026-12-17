@@ -45,5 +45,19 @@ SELECT prets.id,adherent_id,nom,prenom,email
 FROM adherents
 LEFT JOIN prets
 ON prets.adherent_id = adherents.id
-WHERE prets.id IS NULL
+WHERE prets.id IS NULL;
+
+
+-- Display books that have been borrowed more than once.
+-- Count loans for each book and sort by the highest number of loans.
+
+SELECT ouvrages.id,titre, COUNT(*) AS total_loans
+FROM ouvrages
+INNER JOIN prets
+ON prets.ouvrage_id = ouvrages.id
+GROUP BY ouvrages.id, titre
+HAVING total_loans > 1
+ORDER BY total_loans DESC
+
+
 
