@@ -73,6 +73,18 @@ HAVING total_loans > 1
 ORDER BY total_loans DESC;
 
 
+-- Display all books that have not been returned yet.
+-- Show the member and the expected return date.
+
+SELECT ouvrages.titre, adherents.nom, adherents.prenom, prets.date_sortie, prets.date_retour_prevue
+FROM prets
+INNER JOIN ouvrages
+ON prets.ouvrage_id = ouvrages.id
+INNER JOIN adherents
+ON prets.adherent_id = adherents.id
+WHERE prets.date_retour_reelle IS NULL;
+
+
 
 
 
