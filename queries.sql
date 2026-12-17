@@ -1,5 +1,5 @@
--- Display all available books by selecting their ID, title, author, and number of copies.
--- Filter out books with zero copies and sort the results alphabetically by title.
+-- Display all available books in the library.
+-- Filter books with zero copies and sort them alphabetically by title.
 
 SELECT id,titre,auteur,nombre_exemplaires
 FROM ouvrages
@@ -8,10 +8,20 @@ ORDER BY titre ASC;
 
 
 
--- Display the 5 most recently registered members.
--- Sort members by registration date in descending order.
+-- Display members who have overdue loans and have not returned their books yet.
+-- Filter loans by expected return date and actual return date.
 
 SELECT id,nom,prenom,email,date_inscription
 FROM adherents
 ORDER BY date_inscription DESC
 LIMIT 5;
+
+
+-- Display members who have overdue loans and have not returned their books yet.
+
+SELECT adherents.id,nom,prenom,email
+FROM adherents
+INNER JOIN prets 
+ON prets.adherent_id = adherents.id
+WHERE prets.date_retour_prevue < CURRENT_DATE() AND prets.date_retour_reelle IS NULL;
+
